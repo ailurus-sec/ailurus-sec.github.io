@@ -1,7 +1,5 @@
 ---
 layout: default
-title: NekoSecurity
-description: Ethical Hacking Portfolio
 ---
 
 ## About this portfolio
