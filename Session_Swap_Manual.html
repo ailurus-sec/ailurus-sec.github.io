@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session Swap Challenge Manual</title>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 2rem; color: #333; }
+    h1, h2, h3 { color: #2c3e50; }
+    .challenge-badge { background: #e74c3c; color: white; padding: 0.5rem 1rem; border-radius: 4px; display: inline-block; margin-bottom: 1rem; }
+    .step { margin-bottom: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 6px; border-left: 4px solid #3498db; }
+    .code-block { background: #2c3e50; color: #ecf0f1; padding: 1rem; border-radius: 4px; overflow-x: auto; font-family: monospace; }
+    .flag { background: #2c3e50; color: #e74c3c; padding: 0.5rem 1rem; border-radius: 4px; font-family: monospace; word-break: break-all; }
+    .tip { background: #fff3e0; border-left: 4px solid #f39c12; padding: 1rem; margin: 1rem 0; }
+    a { color: #3498db; }
+  </style>
+</head>
+<body>
+
+  <h1>🎯 Session Swap Challenge Manual</h1>
+  <span class="challenge-badge">Broken Access Control • Cookie Tampering</span>
+
+  <h2>Lab Overview</h2>
+  <p>The portal trusts a cookie called <code>role</code> to decide if you're an admin — and the cookie isn't signed or verified server-side. By modifying the <code>role</code> cookie from <code>front_desk</code> to <code>admin</code>, the server believes you're an administrator, granting access to the Admin Console where the flag is stored.</p>
+
+  <h2>📍 Lab URL</h2>
+  <p><code>https://531cb8c8-10963-session-swap-92b6a.challenges.webverselabs-pro.com</code></p>
+
+  <h2>🛠️ Prerequisites</h2>
+  <ul>
+    <li>A web browser (Chrome/Edge recommended; Firefox uses the <strong>Storage</strong> tab instead of <strong>Application</strong>)</li>
+    <li>Staff account credentials for the Ridgeline Crew Portal</li>
+  </ul>
+
+  <h2>👣 Step-by-Step Instructions</h2>
+
+  <div class="step">
+    <strong>1. Log in.</strong> Access the Ridgeline Crew Portal with the staff account that grants you <strong>Jessa Tarvik — Front Desk Lead</strong>. You should land on <code>/dashboard</code>.
+  </div>
+
+  <div class="step">
+    <strong>2. Open Developer Tools.</strong> Press <kbd>F12</kbd> (Fireware: <kbd>Ctrl</kbd>+<kbd>Shift</k>+<kbd>I</kbd>). In Chrome/Edge, go to the <strong>Application</strong> tab. In Firefox, go to the <strong>Storage</strong> tab.
+  </div>
+
+  <div class="step">
+    <strong>3. Navigate to cookies.</strong> On the left, expand <strong>Cookies</strong> → <code>https://531cb8c8-10963-session-swap-92b6a.challenges.webverselabs-pro.com</code>. You'll see two cookies: <code>role</code> and <code>badge</code>.
+  </div>
+
+  <div class="step">
+    <strong>4. Tamper the <code>role</code> cookie.</strong> Double-click the value of <code>role</code> and change it from <code>front_desk</code> to <code>admin</code>. Press <kbd>Enter</kbd> to save.
+  </div>
+
+  <div class="step">
+    <strong>5. Access the Admin Console.</strong> Either click <strong>Admin Console</strong> in the sidebar, or go directly to:
+    <br>
+    <code>https://531cb8c8-10963-session-swap-92b6a.challenges.webverselabs-pro.com/admin</code>
+  </div>
+
+  <div class="step">
+    <strong>6. Refresh the page.</strong> Instead of "Access denied", the Admin Console loads. The flag is in the <strong>"Q2 Internal Reference Token"</strong> memo:
+    <br>
+    <span class="flag">&lt;this is your flag&gt;</span>
+  </div>
+
+  <div class="step">
+    <strong>7. Submit the flag.</strong> Paste <code>&lt;this is your flag&gt;</code> into the Session Swap flag box on your WebVerse dashboard.
+  </div>
+
+  <h2>💡 Quick curl Version</h2>
+  <div class="code-block">
+    curl -sS "https://531cb8c8-10963-session-swap-92b6a.challenges.webverselabs-pro.com/admin" \
+      -H "Cookie: role=admin" | grep -o 'WEBVERSE{[^}]*}'
+  </div>
+  <p><em>Output: <code>&lt;this is your flag&gt;</code></em></p>
+
+  <h2>🔍 Why It Works</h2>
+  <p>The application stores your role in a <em>plain, unsigned cookie</em>:</p>
+  <div class="code-block">role=front_desk</div>
+  <p>When you visit <code>/admin</code>, the server checks:</p>
+  <div class="code-block">if cookie role == admin → allow</div>
+  <p>Because the cookie isn't signed or verified server-side, editing it from <code>front_desk</code> to <code>admin</code> makes the server believe you're an administrator. That's <strong>cookie tampering / broken access control</strong>.</p>
+
+  <h2>🛠️ Fix for Developers</h2>
+  <p><strong>Never trust client-side cookies for authorization.</strong> Instead:</p>
+  <ul>
+    <li>Store the role in a <strong>server-side session</strong> (e.g., PHP <code><?=$_SESSION['role']?></code>, Node.js <code>req.session.role</code>)</li>
+    <li>Or sign/encrypt the cookie and <strong>verify the signature on every request</strong></li>
+    <li>Check permissions on the server for each protected resource, not just based on a cookie value</li>
+  </ul>
+
+  <h2>📚 Related Concepts</h2>
+  <ul>
+    <li><strong>Broken Access Control</strong> (OWASP Top 10 A01:2021)</li>
+    <li>Cookie security best practices (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code> flags)</li>
+    <li>Signed/encrypted cookies (JWT with verification, message authentication codes)</li>
+  </ul>
+
+  <footer>
+    <p>Built for educational purposes — practice only on targets you own or have written permission to test.</p>
+  </footer>
+
+</body>
+</html>
