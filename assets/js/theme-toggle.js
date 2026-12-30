@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'nekosecurity-theme';
+  var STORAGE_KEY = 'ailurussec-theme';
   var root = document.documentElement;
 
   function storedTheme() {

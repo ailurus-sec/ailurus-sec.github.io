@@ -35,4 +35,4 @@ from their lab.
 ## Connect
 
 - LinkedIn: [linkedin.com/in/alex-mortel](https://www.linkedin.com/in/alex-mortel/)
-- GitHub: [github.com/nekosecurity-ethical-hacking](https://github.com/nekosecurity-ethical-hacking)
+- GitHub: [github.com/ailurus-sec](https://github.com/ailurus-sec)
