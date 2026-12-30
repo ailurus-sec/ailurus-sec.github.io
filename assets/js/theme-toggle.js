@@ -40,7 +40,8 @@
     }
   }
 
-  var header = document.querySelector('.site-header .wrapper') ||
+  var header = document.querySelector('.page-header') ||
+    document.querySelector('.site-header .wrapper') ||
     document.querySelector('.site-header');
   if (!header) return;
 

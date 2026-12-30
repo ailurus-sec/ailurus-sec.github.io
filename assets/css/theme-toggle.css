@@ -1,127 +1,112 @@
-/* Dark / light theme overrides for Minima. Loaded after assets/main.css. */
+/* Dark / light overrides for the Cayman theme.
+   Loaded via _includes/head-custom.html, after Cayman's own stylesheet. */
 
 :root,
 html[data-theme="light"] {
-  --bg: #fdfdfd;
-  --text: #111111;
-  --muted: #595959;
-  --link: #2a7ae2;
-  --link-visited: #1756a9;
-  --accent: #424242;
-  --border: #e8e8e8;
-  --code-bg: #eef3f8;
-  --table-alt: #f7f7f7;
-  --table-head: #dedede;
+  --bg: #ffffff;
+  --text: #606c71;
+  --heading: #159957;
+  --link: #1e6bb8;
+  --muted: #819198;
+  --border: #eff0f1;
+  --code-bg: #f3f6fa;
+  --table-alt: #f9f9f9;
 }
 
 html[data-theme="dark"] {
   --bg: #121212;
-  --text: #e6e6e6;
-  --muted: #a8a8a8;
+  --text: #d6d6d6;
+  --heading: #3fb27f;
   --link: #79b8ff;
-  --link-visited: #b088ff;
-  --accent: #79b8ff;
+  --muted: #9aa5aa;
   --border: #2f3338;
   --code-bg: #1d2733;
   --table-alt: #1a1a1a;
-  --table-head: #262626;
 }
 
-body {
+html[data-theme="dark"] body {
   background-color: var(--bg);
+}
+
+html[data-theme="dark"] .page-header {
+  background-image: linear-gradient(120deg, #0d2f4a, #0b3d2e);
+}
+
+.main-content { color: var(--text); }
+html[data-theme="dark"] .main-content { background-color: var(--bg); }
+
+.main-content h1,
+.main-content h2,
+.main-content h3,
+.main-content h4,
+.main-content h5,
+.main-content h6 {
+  color: var(--heading);
+}
+
+.main-content a { color: var(--link); }
+
+.main-content code {
+  background-color: var(--code-bg);
+  border-color: var(--border);
   color: var(--text);
 }
 
-a { color: var(--link); }
-a:visited { color: var(--link-visited); }
-a:hover { color: var(--text); }
-
-.site-header {
-  background-color: var(--bg);
-  border-top-color: var(--accent);
-  border-bottom-color: var(--border);
-}
-
-.site-title,
-.site-title:visited,
-.site-nav .page-link {
+.main-content pre {
+  background-color: var(--code-bg);
   color: var(--text);
 }
 
-.site-nav .menu-icon > svg { fill: var(--text); }
+.main-content table th,
+.main-content table td {
+  border-color: var(--border);
+}
+
+.main-content table tr:nth-child(2n) {
+  background-color: var(--table-alt);
+}
+
+.main-content hr {
+  background-color: var(--border);
+}
 
 .site-footer {
   border-top-color: var(--border);
   color: var(--muted);
 }
 
-.footer-col-wrapper,
-.post-meta,
-blockquote {
-  color: var(--muted);
-}
+/* Theme toggle button (injected into the Cayman header by theme-toggle.js) */
+.page-header { position: relative; }
 
-blockquote { border-left-color: var(--border); }
-
-pre,
-code {
-  background-color: var(--code-bg);
-  border-color: var(--border);
-  color: var(--text);
-}
-
-.highlight,
-.highlighter-rouge .highlight {
-  background-color: var(--code-bg);
-}
-
-table {
-  color: var(--text);
-  border-color: var(--border);
-}
-
-table tr:nth-child(even) { background-color: var(--table-alt); }
-
-table th {
-  background-color: var(--table-head);
-  border-bottom-color: var(--border);
-}
-
-table th,
-table td { border-color: var(--border); }
-
-.svg-icon { fill: var(--muted); }
-
-@media screen and (max-width: 600px) {
-  .site-nav {
-    background-color: var(--bg);
-    border-color: var(--border);
-  }
-}
-
-/* Theme toggle button (injected into the header by theme-toggle.js) */
 .theme-toggle {
-  float: right;
-  margin: 11px 0 0 16px;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
   padding: 4px 12px;
   font: inherit;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--text);
-  background: transparent;
-  border: 1px solid var(--border);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 999px;
   cursor: pointer;
 }
 
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
-  border-color: var(--accent);
-  color: var(--text);
-  outline: none;
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
   text-decoration: none;
+  outline: none;
 }
 
-@media screen and (max-width: 600px) {
-  .theme-toggle { margin: 11px 52px 0 8px; }
+@media screen and (max-width: 42em) {
+  .theme-toggle {
+    top: 0.75rem;
+    right: 0.75rem;
+    font-size: 13px;
+    padding: 3px 10px;
+  }
 }
