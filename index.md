@@ -1,6 +1,10 @@
 ---
 layout: default
+title: NekoSecurity
+description: Ethical Hacking Portfolio
 ---
+
+## About this portfolio
 
 Ethical hacking portfolio — lab writeups, manuals, and web security research by **Alex Mortel**, penetration tester based in Parañaque, Philippines.
 

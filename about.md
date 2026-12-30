@@ -24,7 +24,7 @@ from their lab.
 ## Manuals and write-ups
 
 - [Session Swap Manual](/manuals/Session_Swap_Manual.html) — cookie tampering / broken access control (WebVerse Pro)
-- [Statica Manual](/manuals/Statica_Manual.html) — AI secret-masking bypass by fragment extraction (WebVerse Pro)
+- [Statica Manual](/Statica_Manual.html) — AI secret-masking bypass by fragment extraction (WebVerse Pro)
 
 ## Background
 
